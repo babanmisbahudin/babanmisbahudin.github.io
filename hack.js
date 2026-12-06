@@ -1,4 +1,4 @@
-/* Shared ctOS effects for profil.html and projects.html: overlays, reticle, reveal, parallax, progress */
+/* Shared HimOS effects for profil.html and projects.html: overlays, reticle, reveal, parallax, progress */
 (function(){
 "use strict";
 var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};

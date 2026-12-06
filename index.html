@@ -283,7 +283,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
   <div class="ptag p2" style="left:14%;top:32%;--ll:60px;--d:3.1s"><b>PROJECTS</b> 11 FOUND<br>CASE STUDIES: 4</div>
   <div class="ptag p3" style="left:78%;top:44%;--ll:44px;--d:3.8s"><b>STACK</b><br>NODE · FLUTTER · AI</div>
   <div class="wrap txt">
-    <p class="k" id="herok"><span class="en">// ctOS CONNECTION ESTABLISHED</span><span class="id">// KONEKSI ctOS TERSAMBUNG</span></p>
+    <p class="k" id="herok"><span class="en">// HimOS CONNECTION ESTABLISHED</span><span class="id">// KONEKSI HimOS TERSAMBUNG</span></p>
     <h1 class="glitch" data-t="Himisbah">Himisbah</h1>
     <p class="sub"><span class="en">Full-stack developer who takes a product from first screen to live server.</span><span class="id">Full-stack developer yang membawa produk dari layar pertama sampai server tayang.</span></p>
     <div class="tline" id="tline" aria-hidden="true"></div>
@@ -390,7 +390,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
   </div>
 </section>
 </main>
-<footer><div class="wrap"><span>© HIMISBAH // <span class="en">OPEN TO REMOTE WORK</span><span class="id">TERBUKA UNTUK KERJA REMOTE</span></span><span>ctOS v2.0 · <span class="en">all feeds are simulated</span><span class="id">semua siaran adalah simulasi</span></span></div></footer>
+<footer><div class="wrap"><span>© HIMISBAH // <span class="en">OPEN TO REMOTE WORK</span><span class="id">TERBUKA UNTUK KERJA REMOTE</span></span><span>HimOS v2.0 · <span class="en">all feeds are simulated</span><span class="id">semua siaran adalah simulasi</span></span></div></footer>
 
 <div class="md" id="md" hidden role="dialog" aria-modal="true" aria-labelledby="mdt">
   <div class="hk" id="hk"><h4 id="hkh"></h4><pre id="hkp"></pre><div class="bar"><i id="hkb"></i></div><small><span class="en">esc to abort</span><span class="id">esc untuk batal</span></small></div>
@@ -415,7 +415,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 <button type="button" class="trm-fab" id="trmb" aria-label="Open terminal" aria-expanded="false">&gt;_ <span class="en">TERMINAL</span><span class="id">TERMINAL</span></button>
 <div class="trm-hint" id="trmh" aria-hidden="true"><span class="en">press <kbd>`</kbd> to open the terminal</span><span class="id">tekan <kbd>`</kbd> untuk membuka terminal</span></div>
 <div class="trm" id="trm" hidden role="dialog" aria-label="Terminal">
-  <div class="trm-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>himisbah@ctos:~</span><button type="button" id="trmx" aria-label="Close terminal">ESC</button></div>
+  <div class="trm-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>himisbah@himos:~</span><button type="button" id="trmx" aria-label="Close terminal">ESC</button></div>
   <div class="trm-out" id="trmo" aria-live="polite"></div>
   <form class="trm-in" id="trmf" autocomplete="off"><label for="trmi">$</label><input id="trmi" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Command"></form>
 </div>
@@ -467,7 +467,7 @@ function startSite(){if(started)return;started=true;document.body.classList.add(
 (function boot(){var b=$("#boot");if(!b)return;
   var seen=false;try{seen=sessionStorage.getItem("booted")}catch(e){}
   if(RM||seen){b.remove();startSite();return}
-  var L=["ctOS // SECURE LINK v2.0","> scanning network ........ <b>OK</b>","> bypassing firewall ...... <b>OK</b>","> handshake DEDSEC-09 ..... <b>OK</b>","> profile HIMISBAH ........ <b>FOUND</b>"],pre=$("#bootpre"),bar=$("#bootbar"),i=0,done=false;
+  var L=["HIMISBAH // SECURE LINK v2.0","> scanning network ........ <b>OK</b>","> bypassing firewall ...... <b>OK</b>","> handshake DEDSEC-09 ..... <b>OK</b>","> profile HIMISBAH ........ <b>FOUND</b>"],pre=$("#bootpre"),bar=$("#bootbar"),i=0,done=false;
   function finish(){if(done)return;done=true;try{sessionStorage.setItem("booted","1")}catch(e){}b.classList.add("out");startSite();setTimeout(function(){b.remove()},800)}
   (function next(){if(done)return;if(i<L.length){pre.innerHTML+=(i?"\n":"")+L[i];bar.style.width=((i+1)/L.length*100)+"%";i++;setTimeout(next,380)}else setTimeout(finish,450)})();
   ["keydown","pointerdown"].forEach(function(t){b.addEventListener(t,finish)});addEventListener("keydown",finish,{once:true});
@@ -600,7 +600,7 @@ function pv(){var t=msg();$("#pv").textContent=t;$("#tx").href="https://wa.me/62
  function card(id){return $('.tgt[data-id="'+id+'"]')}
  function closeT(){trm.hidden=true;fab.classList.remove("hide");fab.setAttribute("aria-expanded","false")}
  function openT(){if(!trm.hidden)return;trm.hidden=false;trm.classList.remove("open");void trm.offsetWidth;trm.classList.add("open");fab.classList.add("hide");fab.setAttribute("aria-expanded","true");hint.classList.remove("on");
-   if(!welcomed){welcomed=true;say(['<span class="ok">ctOS // secure shell v2.0</span>','<span class="dim">'+tr("connected to himisbah@portfolio","tersambung ke himisbah@portfolio")+'</span>',tr('type <b>help</b> to see what you can do. Press Tab to autocomplete.','ketik <b>help</b> untuk melihat apa yang bisa dilakukan. Tekan Tab untuk melengkapi otomatis.'),''])}
+   if(!welcomed){welcomed=true;say(['<span class="ok">HimOS // secure shell v2.0</span>','<span class="dim">'+tr("connected to himisbah@portfolio","tersambung ke himisbah@portfolio")+'</span>',tr('type <b>help</b> to see what you can do. Press Tab to autocomplete.','ketik <b>help</b> untuk melihat apa yang bisa dilakukan. Tekan Tab untuk melengkapi otomatis.'),''])}
    setTimeout(function(){inp.focus({preventScroll:true})},30)}
  function toggle(){trm.hidden?openT():closeT()}
  fab.addEventListener("click",openT);$("#trmx").addEventListener("click",closeT);
@@ -626,7 +626,7 @@ function pv(){var t=msg();$("#pv").textContent=t;$("#tx").href="https://wa.me/62
    setTimeout(function(){closeT();(k==="top"?document.body:document.getElementById(k)).scrollIntoView({behavior:RM?"auto":"smooth"})},400);return ['<span class="ok">&gt; '+tr("jumping to","menuju")+' '+k+' ...</span>']},
   contact:function(){return ['<b>'+tr("Reach me","Hubungi saya")+'</b>',row("whatsapp",'<a href="https://wa.me/6282318982147" target="_blank" rel="noopener">+62 823-1898-2147</a>'),row("linkedin",'<a href="https://www.linkedin.com/in/himisbah" target="_blank" rel="noopener">linkedin.com/in/himisbah</a>'),row("github",'<a href="https://github.com/babanmisbahudin" target="_blank" rel="noopener">github.com/babanmisbahudin</a>'),'<span class="dim">'+tr("or type: goto contact","atau ketik: goto contact")+'</span>']},
   lang:function(a){var l=(a[0]||"").toLowerCase();if(l!=="en"&&l!=="id")return [tr("usage: lang en|id","pemakaian: lang en|id")];$("[data-lang="+l+"]").click();return ['<span class="ok">lang = '+l+'</span>']},
-  neofetch:function(){return ['<span class="pr">   .-"""""-.      </span><b>himisbah</b>@<b>ctos</b>','<span class="pr">  /  \\_ _/  \\     </span>'+"-----------------",'<span class="pr"> |   (o)(o)   |    </span><b>role</b>: full-stack developer','<span class="pr">  \\    ^^    /     </span><b>stack</b>: node, laravel, flutter, react','<span class="pr">   `-.____.-\'      </span><b>projects</b>: '+IDS.length,'                    <b>status</b>: <span class="ok">open to remote</span>','                    <b>shell</b>: ctOS v2.0','                    <b>lang</b>: id / en']},
+  neofetch:function(){return ['<span class="pr">   .-"""""-.      </span><b>himisbah</b>@<b>himos</b>','<span class="pr">  /  \\_ _/  \\     </span>'+"-----------------",'<span class="pr"> |   (o)(o)   |    </span><b>role</b>: full-stack developer','<span class="pr">  \\    ^^    /     </span><b>stack</b>: node, laravel, flutter, react','<span class="pr">   `-.____.-\'      </span><b>projects</b>: '+IDS.length,'                    <b>status</b>: <span class="ok">open to remote</span>','                    <b>shell</b>: HimOS v2.0','                    <b>lang</b>: id / en']},
   matrix:function(){matrix();return ['<span class="ok">'+tr("wake up, himisbah...","bangun, himisbah...")+'</span>']},
   sudo:function(a){var j=a.join(" ").toLowerCase();if(j==="hire me"){setTimeout(function(){closeT();document.getElementById("contact").scrollIntoView({behavior:RM?"auto":"smooth"})},900);seq([[523,.1],[659,.1],[784,.2]]);return ['<span class="ok">[sudo] '+tr("password accepted","kata sandi diterima")+'</span>','<span class="ok">ACCESS GRANTED</span>',tr("good choice. taking you to the contact form ...","pilihan bagus. membawa kamu ke form kontak ...")]}
    return ['<span class="err">'+tr("himisbah is not in the sudoers file. This incident will be reported.","himisbah tidak ada di file sudoers. Kejadian ini akan dilaporkan.")+'</span>','<span class="dim">'+tr("hint: sudo hire me","petunjuk: sudo hire me")+'</span>']},
