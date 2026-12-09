@@ -12,14 +12,21 @@ h2{font-size:13px;margin:0 0 10px;color:var(--mut);text-transform:uppercase;lett
 .layout{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
 @media(max-width:760px){.layout{grid-template-columns:1fr}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-.chat{display:flex;flex-direction:column;height:520px}
+.chat{display:flex;flex-direction:column;height:min(560px,76dvh);padding:0;overflow:hidden}
+.chat .log{padding:14px 14px 4px}.chat .chips,.chat form{padding:0 14px}.chat form{padding-bottom:14px}
 .log{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;padding-right:2px}
-.b{padding:9px 12px;border-radius:12px;max-width:86%;font-size:15px;white-space:pre-line}
+.b{padding:9px 12px 6px;border-radius:14px;max-width:86%;font-size:15px;white-space:pre-line;animation:pop .22s ease-out both;position:relative}
+.b .tm{display:block;font-size:11px;color:var(--mut);text-align:right;margin-top:2px;white-space:normal}.b .tm.read{color:var(--ac)}
+@keyframes pop{from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:none}}
 .b.ai{background:#1e2a33;align-self:flex-start}
 .b.you{background:#1f3a2f;align-self:flex-end}
-.b.typing{color:var(--mut);letter-spacing:.2em}
+.b.typing{display:flex;gap:5px;padding:12px 14px;align-self:flex-start}.b.typing i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:bn 1s infinite}.b.typing i:nth-child(2){animation-delay:.15s}.b.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bn{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.chead{display:flex;align-items:center;gap:11px;padding:12px 14px;border-bottom:1px solid var(--line);background:#141b21}
+.chead .av{width:36px;height:36px;border-radius:50%;background:#1f3a2f;color:var(--ac);display:grid;place-items:center;font-weight:700}
+.chead b{display:block;line-height:1.2}.chead small{color:var(--mut);font-size:12px;display:flex;align-items:center;gap:6px}.on{width:7px;height:7px;border-radius:50%;background:var(--ac);display:inline-block}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 8px;min-height:6px}
-.chip{font:inherit;font-size:14px;background:transparent;color:var(--ac);border:1px solid var(--ac);border-radius:99px;padding:6px 13px;cursor:pointer}
+.chip{font:inherit;font-size:14px;min-height:40px;animation:pop .25s ease-out both;white-space:nowrap;background:transparent;color:var(--ac);border:1px solid var(--ac);border-radius:99px;padding:6px 13px;cursor:pointer}
 .chip:hover{background:#3ddc9718}
 form{display:flex;gap:8px}
 input[type=text]{flex:1;font:inherit;background:#0f161b;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
@@ -32,3 +39,16 @@ button.g{font:inherit;font-size:13px;background:transparent;color:var(--mut);bor
 .note{margin-top:22px;font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:12px}
 ul.plain{margin:0;padding-left:18px;font-size:14px;color:var(--tx)} ul.plain li{margin:4px 0}
 .empty{color:var(--mut);font-size:14px}
+
+input[type=text]{font-size:16px;min-height:44px}button.p{min-height:44px}
+.chip:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media(max-width:760px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  main{padding:16px 12px 48px}h1{font-size:23px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:6px!important}.chips::-webkit-scrollbar{display:none}
+  .chat{height:min(520px,72dvh)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+
+input[type=text]{min-width:0}form{align-items:stretch}button.p{flex:none}
+.layout>*{min-width:0}

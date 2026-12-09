@@ -17,11 +17,11 @@
     <p><button class="g" id="reset">Restart conversation</button></p>
   </div>
 </div>
-<p class="note">Built by Baban Misbahudin. Replies in this page are scripted to show the experience. A real version connects to an AI model and to your listing details and booking system. Property details here are invented.</p>
+<p class="note"><a href="https://wa.me/6282318982147?text=Hi%20Baban%2C%20I%20saw%20your%20AI%20demos" target="_blank" rel="noopener" style="font-weight:600">Want one like this? Message me on WhatsApp.</a><br>Built by Baban Misbahudin. Replies in this page are scripted to show the experience. A real version connects to an AI model and to your listing details and booking system. Property details here are invented.</p>
 </main>
 <script type="module">
 import {Chat, chatMarkup} from './chat.js';
-const root = document.getElementById('chat'); root.innerHTML = chatMarkup('Ask about your stay');
+const root = document.getElementById('chat'); root.innerHTML = chatMarkup('Ask about your stay',{letter:'L',name:'Lakeview Cabin assistant',sub:'Replies instantly'});
 const chat = new Chat(root); const inbox = document.getElementById('inbox'); let n = 0;
 const base = ['Wi-Fi password', 'Check-in', 'Pets allowed?', 'Heating not working'];
 function escalate(text, urgent) {

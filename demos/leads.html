@@ -16,11 +16,11 @@
     <p><button class="g" id="reset">Restart conversation</button></p>
   </div>
 </div>
-<p class="note">Built by Baban Misbahudin. The flow and scoring are scripted for this demo. In a real project the questions and scoring rules match your agency, and finished leads go to your CRM, email or WhatsApp. Agency and details are invented.</p>
+<p class="note"><a href="https://wa.me/6282318982147?text=Hi%20Baban%2C%20I%20saw%20your%20AI%20demos" target="_blank" rel="noopener" style="font-weight:600">Want one like this? Message me on WhatsApp.</a><br>Built by Baban Misbahudin. The flow and scoring are scripted for this demo. In a real project the questions and scoring rules match your agency, and finished leads go to your CRM, email or WhatsApp. Agency and details are invented.</p>
 </main>
 <script type="module">
 import {Chat, chatMarkup} from './chat.js';
-const root = document.getElementById('chat'); root.innerHTML = chatMarkup('Type your answer');
+const root = document.getElementById('chat'); root.innerHTML = chatMarkup('Type your answer',{letter:'H',name:'Harbor Point Realty',sub:'Usually replies in seconds'});
 const chat = new Chat(root); const card = document.getElementById('card');
 let L = {}, step = 0;
 const budgets = { Buy: ['Under $300k', '$300k to $600k', 'Over $600k'], Rent: ['Under $1,500', '$1,500 to $3,000', 'Over $3,000'] };

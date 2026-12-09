@@ -1,20 +1,49 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Demos | Baban Misbahudin</title>
-<meta name="description" content="Interactive demos of AI assistants for small businesses: voice receptionist, guest chatbot, call dashboard, restaurant bot and lead qualifier.">
+<meta name="description" content="Try interactive demos of AI assistants for small businesses: voice receptionist, guest chatbot, call dashboard, restaurant bot and lead qualifier.">
 <link rel="stylesheet" href="demo.css">
-<style>.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
-.c{display:block;text-decoration:none;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}a.c:hover{border-color:var(--ac)}
-.c b{display:block;font-size:18px;margin:8px 0 4px}.c span.d{color:var(--mut);font-size:14px}</style></head><body><main>
-<span class="tag">Interactive demos</span>
-<h1>AI assistants for small businesses, ready to try</h1>
-<p class="lede">Four working front-end demos, with a live voice demo on the way by Baban Misbahudin. Each shows the experience a customer or owner would get. Businesses and data in them are invented.</p>
-<div class="grid">
-  <div class="c" style="opacity:.65"><span class="pill ok">Coming soon</span><b>AI phone receptionist</b><span class="d">Talk to a receptionist for an HVAC company. Books visits, never quotes prices, flags safety issues.</span></div>
-  <a class="c" href="dashboard.html"><span class="pill warm">Owner view</span><b>AI call dashboard</b><span class="d">Calls, summaries, urgency flags and bookings, as the business owner sees them.</span></a>
-  <a class="c" href="airbnb.html"><span class="pill cold">Chat</span><b>Guest assistant for rentals</b><span class="d">Answers guests instantly and escalates broken heating or refund requests to the host.</span></a>
-  <a class="c" href="restaurant.html"><span class="pill cold">Chat</span><b>Restaurant ordering bot</b><span class="d">WhatsApp-style pickup orders and table bookings with a kitchen ticket.</span></a>
-  <a class="c" href="leads.html"><span class="pill hot">Chat</span><b>Real estate lead qualifier</b><span class="d">Qualifies buyers and renters and hands the agent a scored lead card.</span></a>
+<style>
+.hero{padding:6px 0 10px}.hero h1{font-size:34px;max-width:720px}.hero p.lede{max-width:620px;font-size:17px}
+.facts{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}.facts span{font-size:13px;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;margin-top:22px}
+.c{display:flex;flex-direction:column;text-decoration:none;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s}
+a.c:hover,a.c:focus-visible{transform:translateY(-3px);border-color:var(--ac);box-shadow:0 10px 30px #0006}
+.c .shot{aspect-ratio:4/3;background:#0b1013;overflow:hidden;position:relative;border-bottom:1px solid var(--line)}
+.c .shot img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block;transition:transform .4s}
+a.c:hover .shot img{transform:scale(1.04)}
+.c .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.c b{font-size:18px;line-height:1.25}.c .d{color:var(--mut);font-size:14px;flex:1}
+.c .go{margin-top:8px;font-weight:600;color:var(--ac);font-size:14px}
+.c.soon{opacity:.75}.c.soon .shot{display:grid;place-items:center;color:var(--mut);font-size:14px;background:repeating-linear-gradient(45deg,#0b1013,#0b1013 12px,#10171c 12px,#10171c 24px)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 0}@media(max-width:700px){.steps{grid-template-columns:1fr}}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}.steps b{color:var(--ac);display:block;font-size:13px;letter-spacing:.06em;margin-bottom:4px}.steps span{font-size:14px;color:var(--mut)}
+.sec{margin:34px 0 0}.sec h2{margin-bottom:0}
+.cta{margin-top:34px;background:linear-gradient(135deg,#173326,#171e24);border:1px solid #2a5a43;border-radius:16px;padding:22px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cta b{font-size:20px;display:block;margin-bottom:4px}.cta span{color:var(--mut);font-size:15px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}.btns a{text-decoration:none;font-weight:600;border-radius:10px;padding:12px 18px;min-height:44px;display:inline-flex;align-items:center}
+.btns .a{background:var(--ac);color:#06281a}.btns .b2{border:1px solid var(--ac);color:var(--ac)}
+@media(max-width:700px){.hero h1{font-size:26px}.cta{padding:18px}.btns{width:100%}.btns a{flex:1;justify-content:center}}
+</style></head><body><main>
+<div class="hero">
+  <span class="tag">Interactive demos</span>
+  <h1>See an AI assistant working for a small business before you pay for one</h1>
+  <p class="lede">Tap a demo, play customer for a minute, then look at what the business owner gets on the other side. No sign-up, works on your phone.</p>
+  <div class="facts"><span>4 demos live</span><span>No sign-up</span><span>Fictional businesses</span></div>
 </div>
-<p class="note">Chat demos use scripted replies to show the experience. Real projects connect to an AI model, your data and your tools. Want one for your business? Get in touch through my portfolio or Upwork profile.</p>
+
+<div class="grid">
+  <a class="c" href="dashboard.html"><div class="shot"><img src="../assets/ai-demos-2.webp" alt="" loading="lazy"></div><div class="bd"><span class="pill warm" style="align-self:flex-start">Owner view</span><b>AI call dashboard</b><span class="d">Every call summarised, urgency flagged, bookings listed. What the owner sees after the AI answers the phone.</span><span class="go">Open demo &rarr;</span></div></a>
+  <a class="c" href="airbnb.html"><div class="shot"><img src="../assets/ai-demos-1.webp" alt="" loading="lazy"></div><div class="bd"><span class="pill cold" style="align-self:flex-start">Chat</span><b>Guest assistant for rentals</b><span class="d">Answers Wi-Fi and check-in questions instantly. Broken heating or refund requests go to the host, flagged.</span><span class="go">Open demo &rarr;</span></div></a>
+  <a class="c" href="restaurant.html"><div class="shot"><img src="../assets/ai-demos-3.webp" alt="" loading="lazy"></div><div class="bd"><span class="pill cold" style="align-self:flex-start">Chat</span><b>Restaurant ordering bot</b><span class="d">WhatsApp-style pickup orders and table bookings. The kitchen gets a clean ticket.</span><span class="go">Open demo &rarr;</span></div></a>
+  <a class="c" href="leads.html"><div class="shot"><img src="../assets/ai-demos-4.webp" alt="" loading="lazy"></div><div class="bd"><span class="pill hot" style="align-self:flex-start">Sales</span><b>Real estate lead qualifier</b><span class="d">Asks a few easy questions, then hands the agent a scored lead card: who to call first.</span><span class="go">Open demo &rarr;</span></div></a>
+  <div class="c soon"><div class="shot">Live voice demo, coming soon</div><div class="bd"><span class="pill ok" style="align-self:flex-start">Coming soon</span><b>AI phone receptionist</b><span class="d">Talk to a receptionist for an HVAC company. Books visits, never quotes prices, flags safety issues.</span></div></div>
+</div>
+
+<div class="sec"><h2>How a project with me works</h2>
+  <div class="steps"><div><b>1. TALK</b><span>You tell me the calls, messages or leads you lose today. I ask questions before writing code.</span></div><div><b>2. DEMO</b><span>You get a working demo early, using your own wording and your own rules.</span></div><div><b>3. CONNECT</b><span>I connect it to your calendar, WhatsApp or CRM, and hand over with a short note.</span></div></div></div>
+
+<div class="cta"><div><b>Want one for your business?</b><span>Tell me what you would like it to do. I reply fast.</span></div>
+  <div class="btns"><a class="a" href="https://wa.me/6282318982147?text=Hi%20Baban%2C%20I%20saw%20your%20AI%20demos" target="_blank" rel="noopener">Message on WhatsApp</a><a class="b2" href="https://www.upwork.com/freelancers/~01b74a2bcd9640790a" target="_blank" rel="noopener">View Upwork profile</a><a class="b2" href="../index.html">Portfolio</a></div></div>
+<p class="note">Built by Baban Misbahudin, AI integration and full-stack developer. Chat demos use scripted replies to show the experience. Real projects connect an AI model, your data and your tools. All businesses and data shown are invented.</p>
 </main></body></html>
