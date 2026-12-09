@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Call Dashboard Demo | Summit Air (fictional)</title>
+<meta name="description" content="Demo owner dashboard for an AI phone receptionist: call list, summaries, urgency flags and bookings.">
+<link rel="stylesheet" href="demo.css">
+<style>
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}.stat b{display:block;font-size:24px}.stat span{font-size:13px;color:var(--mut)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}.filters .chip.on{background:var(--ac);color:#06281a}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:var(--mut);font-weight:500;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}tr.row{cursor:pointer}tr.row:hover td{background:#ffffff08}tr.sel td{background:#3ddc9712}
+.wrap{overflow-x:auto}.tr{margin-top:10px;font-size:14px}.tr p{margin:6px 0}.tr .c{color:var(--blue)}.tr .a{color:var(--ac)}
+</style></head><body><main>
+<div class="top"><a href="index.html">&larr; All demos</a><span class="tag">Demo &middot; sample data</span></div>
+<h1>Owner dashboard for AI phone calls</h1>
+<p class="lede">What the business owner sees after the receptionist handles the calls: who called, what they needed, urgency, and what happened. All calls below are invented.</p>
+<div class="stats" id="stats"></div>
+<div class="layout">
+  <div class="card"><div class="filters" id="filters"></div><div class="wrap"><table><thead><tr><th>Time</th><th>Caller</th><th>Problem</th><th>Result</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+  <div class="card" id="detail"><h2>Call details</h2><span class="empty">Select a call to see its summary and transcript.</span></div>
+</div>
+<p class="note">Built by Baban Misbahudin. This is a front-end mock with sample data. A real version reads calls from your voice platform and your calendar, and can notify you by email or WhatsApp.</p>
+</main>
+<script>
+const calls = [
+ {t:'Today 8:12 AM', n:'Dana R.', p:'AC not cooling', u:'normal', r:'Booked', d:'2:10', s:'AC runs but blows warm air. Booked tomorrow 9 to 11 AM at 12 Oak Street.', x:[['c','My AC is running but the air is warm.'],['a','Sorry to hear that. Can I have your name?'],['c','Dana Ruiz.'],['a','Thanks, Dana. I have tomorrow between 9 and 11, or 1 and 3.'],['c','Nine works.']]},
+ {t:'Today 9:40 AM', n:'Marcus T.', p:'Smell of gas near furnace', u:'safety', r:'Safety alert', d:'0:48', s:'Caller smelled gas. Told to leave and call 911. Owner alerted immediately.', x:[['c','I smell gas near my furnace.'],['a','That sounds like a safety issue. Please leave the area and call 911 right now. Our team will be told.']]},
+ {t:'Today 10:05 AM', n:'Priya S.', p:'Annual maintenance', u:'normal', r:'Booked', d:'1:50', s:'Wants a yearly tune-up. Booked in two days, 9 to 11 AM.', x:[['c','I want to schedule a yearly tune-up.'],['a','Happy to help. What is your address?']]},
+ {t:'Today 11:30 AM', n:'Unknown', p:'Asked for the owner', u:'normal', r:'Callback', d:'0:55', s:'Asked for the owner by name. Message taken, callback requested today.', x:[['c','Is Tom there?'],['a','I will pass a message so the right person calls you back today.']]},
+ {t:'Yesterday 4:22 PM', n:'Jordan K.', p:'No heat, elderly parent at home', u:'urgent', r:'Booked', d:'2:35', s:'No heat in a cold house with an elderly parent. Marked urgent, first available slot booked.', x:[['c','We have no heat and my mother is 80.'],['a','I am sorry. Let me get you the earliest visit.']]},
+ {t:'Yesterday 1:05 PM', n:'Chris L.', p:'Price question', u:'normal', r:'Booked', d:'1:20', s:'Asked for a price. Agent did not quote and explained the on-site quote. Booked a visit.', x:[['c','How much will it cost?'],['a','The technician gives an exact quote on site before any work starts.']]},
+ {t:'Yesterday 9:50 AM', n:'Sam W.', p:'Billing question', u:'normal', r:'Callback', d:'0:40', s:'Billing question about an old invoice. Handed to the team for callback.', x:[['c','I have a question about my invoice.'],['a','I will send a message to the team and confirm your number.']]},
+ {t:'Mon 6:15 PM', n:'Elena V.', p:'Water leak by furnace', u:'safety', r:'Safety alert', d:'1:05', s:'Water near electrical equipment. Told to stay clear. Owner alerted.', x:[['c','There is water near my furnace.'],['a','That sounds like a safety issue. Please keep away from it and our team will be told.']]},
+];
+let f = 'All', sel = -1; const $ = id => document.getElementById(id);
+const pill = c => { const m = {Booked:'ok','Safety alert':'hot',Callback:'warm'}; return `<span class="pill ${m[c.r]}">${c.r}</span>`; };
+const esc = s => s.replace(/[&<>]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[ch]));
+function stats() {
+  const b = calls.filter(c => c.r === 'Booked').length, s = calls.filter(c => c.u === 'safety').length, cb = calls.filter(c => c.r === 'Callback').length;
+  $('stats').innerHTML = [[calls.length,'Calls handled'],[b,'Visits booked'],[cb,'Callbacks needed'],[s,'Safety alerts']].map(([v,l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+}
+function filters() {
+  $('filters').innerHTML = ''; ['All','Booked','Callback','Safety alert'].forEach(k => { const b = document.createElement('button'); b.className = 'chip' + (k === f ? ' on' : ''); b.textContent = k; b.onclick = () => { f = k; sel = -1; draw(); }; $('filters').appendChild(b); });
+}
+function rows() {
+  const list = calls.map((c, i) => [c, i]).filter(([c]) => f === 'All' || c.r === f);
+  $('rows').innerHTML = list.map(([c, i]) => `<tr class="row ${i === sel ? 'sel' : ''}" data-i="${i}"><td>${esc(c.t)}</td><td>${esc(c.n)}</td><td>${esc(c.p)}${c.u !== 'normal' ? ' <span class="pill ' + (c.u === 'safety' ? 'hot' : 'warm') + '">' + c.u + '</span>' : ''}</td><td>${pill(c)}</td></tr>`).join('') || '<tr><td colspan="4" class="empty">No calls in this view.</td></tr>';
+  document.querySelectorAll('tr.row').forEach(tr => tr.onclick = () => { sel = +tr.dataset.i; draw(); });
+}
+function detail() {
+  if (sel < 0) { $('detail').innerHTML = '<h2>Call details</h2><span class="empty">Select a call to see its summary and transcript.</span>'; return; }
+  const c = calls[sel];
+  $('detail').innerHTML = `<h2>Call details</h2><dl class="kv"><dt>Caller</dt><dd>${esc(c.n)}</dd><dt>When</dt><dd>${esc(c.t)}</dd><dt>Length</dt><dd>${c.d}</dd><dt>Result</dt><dd>${pill(c)}</dd></dl><p style="margin:12px 0 4px"><b>Summary</b></p><p style="margin:0;font-size:14px">${esc(c.s)}</p><p style="margin:12px 0 0"><b>Transcript (excerpt)</b></p><div class="tr">${c.x.map(([w, m]) => `<p><span class="${w === 'a' ? 'a' : 'c'}">${w === 'a' ? 'Assistant' : 'Caller'}:</span> ${esc(m)}</p>`).join('')}</div>`;
+}
+function draw() { stats(); filters(); rows(); detail(); } draw();
+</script></body></html>

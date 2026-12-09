@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real Estate Lead Qualifier Demo | Harbor Point Realty (fictional)</title>
+<meta name="description" content="Demo of a chat that qualifies property buyers and renters and hands the agent a scored lead card.">
+<link rel="stylesheet" href="demo.css"></head><body><main>
+<div class="top"><a href="index.html">&larr; All demos</a><span class="tag">Demo &middot; replies are simulated</span></div>
+<h1>Lead qualifier for a real estate agency</h1>
+<p class="lede">Visitors answer a few easy questions. The agent gets a scored lead card, so the hottest people get a call first.</p>
+<div class="layout">
+  <div class="card chat" id="chat"></div>
+  <div>
+    <div class="card"><h2>Lead card</h2>
+      <dl class="kv" id="card"></dl>
+      <p id="score" style="margin:14px 0 0"></p>
+      <p id="next" class="empty" style="margin:6px 0 0"></p></div>
+    <p><button class="g" id="reset">Restart conversation</button></p>
+  </div>
+</div>
+<p class="note">Built by Baban Misbahudin. The flow and scoring are scripted for this demo. In a real project the questions and scoring rules match your agency, and finished leads go to your CRM, email or WhatsApp. Agency and details are invented.</p>
+</main>
+<script type="module">
+import {Chat, chatMarkup} from './chat.js';
+const root = document.getElementById('chat'); root.innerHTML = chatMarkup('Type your answer');
+const chat = new Chat(root); const card = document.getElementById('card');
+let L = {}, step = 0;
+const budgets = { Buy: ['Under $300k', '$300k to $600k', 'Over $600k'], Rent: ['Under $1,500', '$1,500 to $3,000', 'Over $3,000'] };
+const steps = [
+  { key: 'intent', q: () => ['Hi, welcome to Harbor Point Realty. Are you looking to buy or rent?', ['Buy', 'Rent', 'Just looking']] },
+  { key: 'budget', q: () => ['Great. What budget range feels right?', budgets[L.intent] || budgets.Buy] },
+  { key: 'area', q: () => ['Which area do you prefer?', ['Downtown', 'Suburbs', 'Waterfront']] },
+  { key: 'beds', q: () => ['How many bedrooms do you need?', ['1', '2', '3 or more']] },
+  { key: 'timeline', q: () => ['When would you like to move?', ['This month', 'In 1 to 3 months', 'Just browsing']] },
+  { key: 'name', free: true, q: () => ['Nice. Who should the agent ask for? Please type your name.', []], ok: v => v.length > 1 },
+  { key: 'contact', free: true, q: () => ['Last one: the best phone number or email to reach you?', []], ok: v => /@.+\./.test(v) || v.replace(/\D/g, '').length >= 7, bad: 'That does not look like a phone number or email. Could you try again?' },
+];
+function score() {
+  let s = 0; if (L.intent === 'Buy') s += 1;
+  const bi = (budgets[L.intent] || []).indexOf(L.budget); if (bi === 2) s += 2; else if (bi === 1) s += 1;
+  if (L.timeline === 'This month') s += 3; else if (L.timeline === 'In 1 to 3 months') s += 2;
+  if (L.intent === 'Just looking') s = Math.min(s, 2);
+  return s;
+}
+function render() {
+  const rows = [['Looking to', 'intent'], ['Budget', 'budget'], ['Area', 'area'], ['Bedrooms', 'beds'], ['Timeline', 'timeline'], ['Name', 'name'], ['Contact', 'contact']];
+  card.innerHTML = '';
+  rows.forEach(([lab, k]) => { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = lab; dd.textContent = L[k] || '...'; if (!L[k]) dd.className = 'empty'; card.append(dt, dd); });
+  const sc = document.getElementById('score'), nx = document.getElementById('next');
+  if (!L.timeline) { sc.textContent = ''; nx.textContent = 'The score appears as the chat goes on.'; return; }
+  const s = score(), tier = s >= 5 ? ['hot', 'Hot lead'] : s >= 3 ? ['warm', 'Warm lead'] : ['cold', 'Nurture'];
+  sc.innerHTML = ''; const p = document.createElement('span'); p.className = 'pill ' + tier[0]; p.textContent = tier[1] + ' (' + s + '/6)'; sc.appendChild(p);
+  nx.textContent = s >= 5 ? 'Suggested next step: call within 5 minutes.' : s >= 3 ? 'Suggested next step: send listings today and follow up tomorrow.' : 'Suggested next step: add to the monthly newsletter.';
+}
+function ask() { const [q, o] = steps[step].q(); chat.bot(q, o); }
+chat.handler = (text, how) => {
+  const st = steps[step];
+  if (!st) return chat.bot('Your details are with the agent. You can restart the demo to try another path.', []);
+  if (st.free ? !st.ok(text) : how === 'text' && !(st.q()[1]).some(o => o.toLowerCase() === text.toLowerCase())) {
+    return chat.bot(st.bad || 'Please tap one of the options below.', st.free ? [] : st.q()[1]);
+  }
+  L[st.key] = st.free ? text : (st.q()[1].find(o => o.toLowerCase() === text.toLowerCase()) || text);
+  render(); step++;
+  if (step < steps.length) ask();
+  else chat.bot('Thank you, ' + L.name + '. An agent from Harbor Point Realty will contact you soon.', []);
+};
+function start() { L = {}; step = 0; chat.reset(); render(); ask(); }
+document.getElementById('reset').onclick = start; start();
+</script></body></html>

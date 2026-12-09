@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restaurant WhatsApp-style Bot Demo | Olive &amp; Ember (fictional)</title>
+<meta name="description" content="Demo of a WhatsApp-style ordering and reservation bot for a restaurant, with a kitchen ticket view.">
+<link rel="stylesheet" href="demo.css">
+<style>
+.phone{max-width:380px;margin:0 auto;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#0b141a;display:flex;flex-direction:column;height:560px}
+.wh{background:#1f2c34;padding:11px 14px;display:flex;align-items:center;gap:10px}.wh i{width:34px;height:34px;border-radius:50%;background:#2a7a5b;display:grid;place-items:center;font-style:normal;font-weight:700}
+.wh small{display:block;color:var(--mut);font-size:12px}.pb{flex:1;display:flex;flex-direction:column;padding:12px;min-height:0;background:#0b141a}
+.pb .b.ai{background:#202c33}.pb .b.you{background:#005c4b}
+.tk{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:#f5f0e1;color:#1d1a12;border-radius:6px;padding:12px;white-space:pre-wrap}
+</style></head><body><main>
+<div class="top"><a href="index.html">&larr; All demos</a><span class="tag">Demo &middot; replies are simulated</span></div>
+<h1>Ordering and booking bot for a restaurant</h1>
+<p class="lede">A chat that feels like WhatsApp. Guests browse the menu, order pickup or book a table. The kitchen gets a clean ticket on the right.</p>
+<div class="layout">
+  <div class="phone" id="chat"><div class="wh"><i>O</i><div>Olive &amp; Ember<small>Business account &middot; demo</small></div></div><div class="pb" id="pb"></div></div>
+  <div><div class="card"><h2>Kitchen ticket</h2><div id="ticket"><span class="empty">Place an order or reservation to see the ticket.</span></div></div>
+  <p><button class="g" id="reset">Restart conversation</button></p></div>
+</div>
+<p class="note">Built by Baban Misbahudin. Replies are scripted. A real version runs on the WhatsApp Business platform with your real menu, opening hours and payment or reservation system. The restaurant and prices here are invented.</p>
+</main>
+<script type="module">
+import {Chat, chatMarkup} from './chat.js';
+const pb = document.getElementById('pb'); pb.innerHTML = chatMarkup('Message'); const chat = new Chat(pb);
+const menu = {'Margherita pizza':12,'Truffle fries':7,'Caesar salad':9,'Grilled salmon':19,'Tiramisu':8};
+const items = Object.keys(menu), money = n => '$' + n.toFixed(2); const T = document.getElementById('ticket');
+let mode = '', cart = [], d = {}, ord = 1041;
+const home = ['See menu','Order pickup','Book a table'];
+function ticket(lines) { T.innerHTML = ''; const p = document.createElement('div'); p.className = 'tk'; p.textContent = lines.join('\n'); T.appendChild(p); }
+function main(msg) { mode = ''; cart = []; d = {}; chat.bot(msg || 'What would you like to do?', home); }
+function order(text) {
+  if (mode === 'items') {
+    if (text === 'Done') { if (!cart.length) return chat.bot('Your basket is empty. Pick at least one item.', items); mode = 'oname'; return chat.bot('Great. What name is the order under?', []); }
+    if (menu[text]) { cart.push(text); const t = cart.reduce((s, k) => s + menu[k], 0); return chat.bot('Added ' + text + '. Basket: ' + cart.length + ' item(s), ' + money(t) + '. Anything else?', [...items, 'Done']); }
+    return chat.bot('Please tap an item from the menu, or Done.', [...items, 'Done']);
+  }
+  if (mode === 'oname') { if (text.length < 2) return chat.bot('Could you type a name for the order?', []); d.name = text; mode = 'otime'; return chat.bot('When will you pick it up?', ['In 20 minutes', 'In 40 minutes', 'In 1 hour']); }
+  if (mode === 'otime') { d.time = text; mode = 'oconf'; const t = cart.reduce((s, k) => s + menu[k], 0);
+    return chat.bot('Order for ' + d.name + ', pickup ' + d.time.toLowerCase() + ':\n' + cart.join(', ') + '\nTotal ' + money(t) + '. Place it?', ['Place order', 'Cancel']); }
+  if (mode === 'oconf') { if (text === 'Cancel') return main('No problem, order cancelled.');
+    const t = cart.reduce((s, k) => s + menu[k], 0), id = ++ord;
+    ticket(['PICKUP #' + id, 'Name: ' + d.name, 'Pickup: ' + d.time, '----------------', ...cart, '----------------', 'TOTAL ' + money(t)]);
+    return main('Order #' + id + ' is confirmed. See you ' + d.time.toLowerCase() + '. Anything else?'); }
+}
+function book(text) {
+  if (mode === 'size') { d.size = text; mode = 'btime'; return chat.bot('What time works?', ['6:00 PM', '7:30 PM', '8:30 PM']); }
+  if (mode === 'btime') { d.time = text; mode = 'bname'; return chat.bot('And the name for the reservation?', []); }
+  if (mode === 'bname') { if (text.length < 2) return chat.bot('Could you type a name?', []); d.name = text; mode = 'bconf';
+    return chat.bot('Table for ' + d.size + ' at ' + d.time + ' under ' + d.name + '. Confirm?', ['Confirm', 'Cancel']); }
+  if (mode === 'bconf') { if (text === 'Cancel') return main('No problem, reservation cancelled.');
+    ticket(['RESERVATION', 'Name: ' + d.name, 'Party: ' + d.size, 'Time: ' + d.time + ' tonight']);
+    return main('You are booked, ' + d.name + '. See you at ' + d.time + '!'); }
+}
+chat.handler = text => {
+  if (['items','oname','otime','oconf'].includes(mode)) return order(text);
+  if (['size','btime','bname','bconf'].includes(mode)) return book(text);
+  if (/menu/i.test(text)) return chat.bot('Our menu:\n' + items.map(k => k + ' ' + money(menu[k])).join('\n'), home);
+  if (/order|pickup|food/i.test(text)) { mode = 'items'; cart = []; return chat.bot('Pickup order. Tap what you want, then Done.', [...items, 'Done']); }
+  if (/book|table|reserv/i.test(text)) { mode = 'size'; return chat.bot('Happy to. How many people?', ['2', '3', '4', '5', '6 or more']); }
+  if (/hour|open|close/i.test(text)) return chat.bot('We are open 11 AM to 10 PM, every day.', home);
+  main('I can show the menu, take a pickup order or book a table.');
+};
+function start() { chat.reset(); T.innerHTML = '<span class="empty">Place an order or reservation to see the ticket.</span>'; mode = ''; cart = []; d = {}; chat.bot('Hi! Welcome to Olive & Ember. How can I help?', home); }
+document.getElementById('reset').onclick = start; start();
+</script></body></html>

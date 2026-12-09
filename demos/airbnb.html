@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guest Chatbot Demo | Lakeview Cabin (fictional)</title>
+<meta name="description" content="Demo of an AI guest assistant for short-term rentals: answers common questions and escalates urgent issues to the host.">
+<link rel="stylesheet" href="demo.css">
+<style>.esc{border-left:3px solid var(--warn);padding:6px 10px;margin:8px 0;background:#ffb45410;border-radius:6px;font-size:14px}.esc.urgent{border-color:var(--bad);background:#ff6b6b10}.esc small{color:var(--mut);display:block}</style>
+</head><body><main>
+<div class="top"><a href="index.html">&larr; All demos</a><span class="tag">Demo &middot; replies are simulated</span></div>
+<h1>Guest assistant for a short-term rental</h1>
+<p class="lede">A guest chats with the assistant for Lakeview Cabin, a made-up property. Common questions get instant answers. Anything involving money, bookings or a broken appliance goes to the host with a flag.</p>
+<div class="layout">
+  <div class="card chat" id="chat"></div>
+  <div>
+    <div class="card"><h2>Host inbox (escalations)</h2><div id="inbox"><span class="empty">Nothing escalated yet. Try "the heating is not working".</span></div></div>
+    <div class="card" style="margin-top:16px"><h2>What the assistant knows</h2>
+      <ul class="plain"><li>Wi-Fi, check-in and check-out times</li><li>Parking, pets and quiet hours</li><li>Nearby food and groceries</li><li>When to hand off to the host</li></ul></div>
+    <p><button class="g" id="reset">Restart conversation</button></p>
+  </div>
+</div>
+<p class="note">Built by Baban Misbahudin. Replies in this page are scripted to show the experience. A real version connects to an AI model and to your listing details and booking system. Property details here are invented.</p>
+</main>
+<script type="module">
+import {Chat, chatMarkup} from './chat.js';
+const root = document.getElementById('chat'); root.innerHTML = chatMarkup('Ask about your stay');
+const chat = new Chat(root); const inbox = document.getElementById('inbox'); let n = 0;
+const base = ['Wi-Fi password', 'Check-in', 'Pets allowed?', 'Heating not working'];
+function escalate(text, urgent) {
+  if (!n++) inbox.innerHTML = '';
+  const d = document.createElement('div'); d.className = 'esc' + (urgent ? ' urgent' : '');
+  d.innerHTML = ''; const b = document.createElement('b'); b.textContent = urgent ? 'URGENT' : 'Needs host'; d.appendChild(b);
+  d.appendChild(document.createTextNode(' ' + text)); const s = document.createElement('small');
+  s.textContent = 'Just now, from guest in Lakeview Cabin'; d.appendChild(s); inbox.prepend(d);
+}
+const rules = [
+  [/heat|\bac\b|air ?con|hot water|broken|not working|leak|no power|electric|smoke|gas/i, t => { escalate(t, true);
+     return ['Sorry about that. I have marked it urgent and your host has been notified. They will contact you shortly. If you smell gas or see smoke, leave the cabin and call emergency services first.', ['Anything else?']]; }],
+  [/early|late (check|arriv)|late check/i, t => { escalate(t, false);
+     return ['Early and late times depend on other bookings, so I have asked your host. They will reply here.', []]; }],
+  [/refund|cancel|charge|price|discount|extend|extra night/i, t => { escalate(t, false);
+     return ['I cannot change bookings or payments, so I have passed this to your host. They will follow up here.', []]; }],
+  [/wi-?fi|internet|password|network/i, () => ['The network is LakeviewGuest and the password is pine-2025-lake. If it drops, the router is on the shelf by the TV. Unplug it for 10 seconds.', base]],
+  [/check.?in|arriv|key|lockbox|door code/i, () => ['Check-in is from 3 PM. It is self check-in with a lockbox by the front door, and the code arrives by message the morning you arrive.', base]],
+  [/check.?out|leave|depart/i, () => ['Check-out is by 11 AM. Please put towels in the bath and lock the door behind you.', base]],
+  [/park/i, () => ['There are two spots in the driveway. Please do not park on the grass.', base]],
+  [/pet|dog|cat/i, () => ['Up to two dogs are welcome. Please keep them off the beds and let the host know in advance.', base]],
+  [/noise|loud|neighbo|quiet/i, () => ['Quiet hours are 10 PM to 8 AM. The neighbors are friendly, so please keep music indoors.', base]],
+  [/restaurant|eat|food|coffee|grocer|shop|dinner|breakfast/i, () => ['Pine Street Diner is a 5 minute drive and good for breakfast. Maple Market for groceries is 7 minutes away.', base]],
+  [/thank/i, () => ['You are welcome. Enjoy your stay!', []]],
+  [/^(hi|hello|hey)\b/i, () => ['Hi! I am the guest assistant for Lakeview Cabin. How can I help?', base]],
+];
+chat.handler = text => {
+  for (const [re, fn] of rules) if (re.test(text)) { const [msg, opts] = fn(text); return chat.bot(msg, opts); }
+  escalate(text, false);
+  chat.bot('I am not sure about that one, so I have sent it to your host. They will reply here soon.', base);
+};
+function start() { chat.reset(); chat.bot('Hi! I am the guest assistant for Lakeview Cabin. Ask me anything about your stay.', base); }
+document.getElementById('reset').onclick = () => { inbox.innerHTML = '<span class="empty">Nothing escalated yet. Try "the heating is not working".</span>'; n = 0; start(); };
+start();
+</script></body></html>
